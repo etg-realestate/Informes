@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Configurar clave del panel · ETG</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#FBF8F1;color:#23272E;max-width:640px;margin:40px auto;padding:0 20px}h1{font-family:Georgia,serif;font-weight:400}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:12px;border:1px solid #D9C9A3;border-radius:8px;font-size:16px}button{margin-top:16px;background:#9A7D40;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer}textarea{width:100%;height:150px;margin-top:10px;font-family:ui-monospace,monospace;font-size:12px;border:1px solid #D9C9A3;border-radius:8px;padding:10px}.n{color:#6B675F;font-size:14px}.err{color:#B22234}</style></head><body>
+<h1>Configurar la clave del panel</h1>
+<p class=n>Elige una contraseña larga (al menos 12 caracteres, mejor una frase). Con ella se abrirá el panel de informes. <b>No la escribas en ningún chat</b>: solo se usa aquí, en tu navegador. Si la olvidas, habrá que crear una clave nueva.</p>
+<label for=p1>Contraseña</label><input id=p1 type=password autocomplete=new-password>
+<label for=p2>Repite la contraseña</label><input id=p2 type=password autocomplete=new-password>
+<button id=go>Generar clave</button><p id=msg class=n></p>
+<div id=out hidden><p><b>Listo.</b> Copia el bloque de abajo y pégalo en el chat con Claude. No contiene tu contraseña: solo la clave pública y la clave privada cifrada con tu contraseña.</p><textarea id=blob readonly></textarea><button id=cp>Copiar</button></div>
+<script>
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+go.onclick=async()=>{msg.className='n';const p=p1.value;if(p.length<12){msg.className='err';msg.textContent='La contraseña debe tener al menos 12 caracteres.';return}if(p!==p2.value){msg.className='err';msg.textContent='Las contraseñas no coinciden.';return}
+msg.textContent='Generando…';
+const kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+const pub=await crypto.subtle.exportKey('raw',kp.publicKey),priv=await crypto.subtle.exportKey('pkcs8',kp.privateKey);
+const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000;
+const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,priv);
+blob.value='ETG-CLAVE '+JSON.stringify({v:1,pub:b64(pub),salt:b64(salt),iv:b64(iv),it,priv:b64(enc)});
+out.hidden=false;msg.textContent='';p1.value=p2.value=''};
+cp.onclick=()=>{blob.select();navigator.clipboard?.writeText(blob.value);cp.textContent='Copiado'};
+</script></body></html>

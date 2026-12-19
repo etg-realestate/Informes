@@ -7,17 +7,25 @@
   "ref_catastral": "0308202UF7600N0360QM",
   "versiones": [
    {
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-18",
     "venta_min": 355000,
     "venta_justo": 385000,
     "venta_max": 412000,
     "renta_min": 1125,
     "renta_justa": 1225,
     "renta_max": 1300,
-    "nota": "Valoración inicial (datos de mercado del 18/12/2026)"
+    "nota": "Valoración inicial"
+   },
+   {
+    "fecha": "2026-12-19",
+    "venta_min": 362000,
+    "venta_justo": 394000,
+    "venta_max": 421000,
+    "renta_min": 1125,
+    "renta_justa": 1225,
+    "renta_max": 1300,
+    "nota": "Revisión: obra nueva y proximidad al mar"
    }
-  ],
-  "titular": "Vivenio (fondo de alquiler residencial)",
-  "arrendatario": "Enzo René Travacio González"
+  ]
  }
 ]

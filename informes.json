@@ -1,0 +1,12 @@
+[
+ {
+  "carpeta": "pilar-lorengar-16-6p",
+  "direccion": "Calle Pilar Lorengar 16, 6.º P",
+  "cp_ciudad": "29004 Málaga",
+  "barrio": "Finca el Pato-Torre del Río",
+  "ref_catastral": "0308202UF7600N0360QM",
+  "versiones": [
+   {"fecha": "2026-12-19", "venta_min": 355000, "venta_justo": 385000, "venta_max": 412000, "renta_min": 1125, "renta_justa": 1225, "renta_max": 1300, "nota": "Valoración inicial (datos de mercado del 18/12/2026)"}
+  ]
+ }
+]
